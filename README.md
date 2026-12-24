@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://mohamed3042.github.io/flagship-portfolio/"><picture>
+<a href="https://mohamed3042.github.io/flagship-portfolio/ink/"><picture>
 <source media="(prefers-reduced-motion: reduce) and (max-width: 1011px)" srcset="pictures/name-phone-still.webp">
 <source media="(prefers-reduced-motion: reduce)" srcset="pictures/name-still.webp">
 <source media="(max-width: 1011px)" srcset="pictures/name-phone.webp">
@@ -12,10 +12,10 @@
 </picture></a><a href="https://github.com/Mohamed3042?tab=repositories"><picture>
 <source media="(max-width: 1011px)" srcset="pictures/tools-phone.webp">
 <img src="pictures/tools.webp" width="100%" align="top" alt="Python, TypeScript, C#, React, Electron, Three.js, FastAPI, Playwright, Remotion">
-</picture></a><a href="https://mohamed3042.github.io/flagship-portfolio/"><picture>
+</picture></a><a href="https://mohamed3042.github.io/flagship-portfolio/ink/"><picture>
 <source media="(max-width: 1011px)" srcset="pictures/press-phone.webp">
 <img src="pictures/press.webp" width="100%" align="top" alt="Don’t read about my work. Press it. لا تقرأ عن عملي. جرّبه.">
-</picture></a><a href="https://mohamed3042.github.io/flagship-portfolio/"><picture>
+</picture></a><a href="https://mohamed3042.github.io/flagship-portfolio/ink/"><picture>
 <source media="(prefers-reduced-motion: reduce) and (max-width: 1011px)" srcset="pictures/portfolio-phone-still.webp">
 <source media="(prefers-reduced-motion: reduce)" srcset="pictures/portfolio-still.webp">
 <source media="(max-width: 1011px)" srcset="pictures/portfolio-phone.webp">
