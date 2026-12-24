@@ -1,0 +1,26 @@
+name: days
+# Draws the year again every night. The pictures live alone on the branch "days", always as one single commit, so the project stays small.
+on:
+  schedule:
+    - cron: "40 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    if: github.repository == format('{0}/{0}', github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy pillow
+      - run: python make/days.py --login "$GITHUB_REPOSITORY_OWNER" --out drawn
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Replace the branch
+        run: |
+          cd drawn
+          git init -q -b days
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "The year, drawn again"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" days

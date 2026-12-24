@@ -1,0 +1,10 @@
+// npm i playwright-core; node make/liquid/name.cjs wide frames 20 20     (scene, folder, frames a second, looks per frame [, scale, seconds])
+// then: python make/pack.py frames pictures/name.webp --fps 20 --quality 50 --calm 1.1 --still pictures/name-still.webp
+const {chromium}=require('playwright-core');const fs=require('fs'),path=require('path'),http=require('http');
+const [,,sc,out,fps,spp,scale='1',list,looks]=process.argv;const S=require('./scenes.cjs')[sc];S.W=Math.round(S.W*scale/2)*2;S.H=Math.round(S.H*scale/2)*2;
+(async()=>{fs.mkdirSync(out,{recursive:true});const srv=http.createServer((q,r)=>{const f=path.join(__dirname,'..',decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript':'application/octet-stream'});r.end(d)})}).listen(0,'127.0.0.1');await new Promise(r=>srv.once('listening',r));
+const b=await chromium.launch({channel:'chrome',headless:true,args:['--ignore-gpu-blocklist','--use-angle=d3d11']});const p=await b.newPage();p.on('console',m=>console.log('page:',m.text().slice(0,300)));p.on('pageerror',e=>console.log('ERR',String(e).slice(0,1500)));
+await p.goto(`http://127.0.0.1:${srv.address().port}/liquid/name.html`);await p.evaluate(()=>document.fonts.ready);let t0=Date.now();console.log(await p.evaluate(s=>setup(s),S),'setup',Date.now()-t0);
+const T=list?list.split(',').map(Number):Array.from({length:Math.round(S.loop*fps)},(_,i)=>i/fps);
+for(const [li,k] of (looks?JSON.parse(looks):[S.k]).entries()){await p.evaluate(k=>{st.k=k},k);for(let i=0;i<T.length;i++){const f=path.join(out,list?`${looks?'k'+li+'_':''}t${T[i].toFixed(2)}.png`:`f${String(i).padStart(4,'0')}.webp`);if(!list&&fs.existsSync(f))continue;t0=Date.now();const d=await p.evaluate(([t,n,s,l])=>frame(t,n,s,l?'image/png':'image/webp',1),[T[i],+spp,.35/(+fps||20),!!list]);fs.writeFileSync(f,Buffer.from(d,'base64'));if(i<4||i%20===0)console.log(path.basename(f),Date.now()-t0,'ms')}}
+await b.close();srv.close()})().catch(e=>{console.error(String(e).slice(0,2000));process.exit(1)})
